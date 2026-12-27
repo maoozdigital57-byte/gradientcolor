@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152, 63, 198));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+                background-size: 200% 200%;
+    animation: animate 6s ease-in-out infinite;
+
+        }
+                @keyframes animate {
+
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+        section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        div {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #myButton {
+            -webkit-box-reflect: below 5px linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+            background-color: #0b192c;
+        }
+
+        #myButton2 {
+            -webkit-box-reflect: below 5px linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+            background-color: #c4ff00;
+            color: #000000;
+        }
+
+        .both {
+            -webkit-box-reflect: below 5px linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+            background-color: #ffaa00;
+            color: #000000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .both:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .copyCode {
+            background-color: rgba(237, 225, 225, 0.4);
+            backdrop-filter: blur(5px);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            color: #ffffff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            user-select: all;
+            cursor: pointer;
+            border-left: 5px solid rgba(255, 255, 255, 0.496);
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, rgb(228, 149, 229), rgb(0, 0, 0));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1:hover {
+            -webkit-box-reflect: below 5px linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+
+            transform: translate(0 -6px)
+        }
+        body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;   /* buttons click hote rahein */
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+    </style>
+</head>
+
+<body>
+    <section>
+        <h1>Changing Colors</h1>
+        <div>
+            <button id="myButton">HexCode #1</button>
+            <button id="myButton2">HexCode #2</button>
+            <buttno class="both">Change Both's</buttno>
+        </div>
+        <h2>Take Your Favourite Background Color</h2>
+        <div class="copyCode">
+            background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152, 63, 198));
+        </div>
+    </section>
+    <script>
+        let btn1 = document.getElementById("myButton");
+        let btn2 = document.getElementById("myButton2");
+        let both = document.querySelector(".both")
+
+        let copyCodeDiv = document.querySelector(".copyCode");
+
+        const hexValues = () => {
+            let mehexa = "0123456789abcdef";
+            let colors = "#";
+            for (let i = 0; i < 6; i++) {
+                colors = colors + mehexa[Math.floor(Math.random() * 16)]
+            }
+            return colors;
+        }
+        var rgb1 = hexValues();
+        var rgb2 = hexValues();
+        const handleGradient = () => {
+
+
+            // Set body background gradient
+            document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+
+            // Update button texts to show the hex codes
+            btn1.innerText = rgb1;
+            btn2.innerText = rgb2;
+
+            // Update the code snippet inside the copy box
+            copyCodeDiv.innerText = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2});`;
+
+        }
+
+        // Run once on load
+
+
+        // Run on button clicks
+        btn1.addEventListener('click', () => {
+            rgb1 = hexValues()
+            handleGradient()
+        });
+        btn2.addEventListener('click', () => {
+            rgb2 = hexValues()
+            handleGradient()
+        });
+        both.addEventListener("click", () => {
+            rgb1 = hexValues()
+            rgb2 = hexValues()
+            handleGradient()  })
+            handleGradient();
+            both.style.boxShadow = "0 0 30px 10px pink";  
+document.addEventListener("keydown", (e) => {
+    if (e.key === "r") { rgb1 = "#ff0000"; rgb2 = "#4a0000"; }
+    else if (e.key === "s") { rgb1 = "#ffa500"; rgb2 = "#7a3b00"; }
+    else if (e.key === "d") { rgb1 = "#ffc0cb"; rgb2 = "#c2185b"; }
+    else if (e.key === "w") { rgb1 = "#00c853"; rgb2 = "#003d1a"; }
+    else { return; }
+
+    handleGradient();
+
+});
+            </script>
+</body>
+
+</html>
